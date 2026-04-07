@@ -30,6 +30,9 @@ export default function RootLayout({
         <TripProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
+          <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-400">
+            Travel Planner &middot; Data lives in memory only
+          </footer>
         </TripProvider>
       </body>
     </html>
