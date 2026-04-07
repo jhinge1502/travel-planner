@@ -90,13 +90,13 @@ export default function BudgetPage({
 
       <form onSubmit={handleAdd} className="bg-white rounded-xl border border-slate-200 p-5 mb-8">
         <h2 className="font-semibold text-slate-700 mb-4">Add Expense</h2>
-        <div className="flex gap-3 flex-wrap">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3">
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description"
-            className="input-field flex-1 min-w-[180px]"
+            className="input-field"
             required
           />
           <input
@@ -106,13 +106,13 @@ export default function BudgetPage({
             placeholder="Amount"
             min="0"
             step="0.01"
-            className="input-field w-28"
+            className="input-field sm:w-28"
             required
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as BudgetCategory)}
-            className="input-field w-36"
+            className="input-field sm:w-36"
           >
             {BUDGET_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>{CATEGORY_LABELS[cat]}</option>
@@ -120,7 +120,7 @@ export default function BudgetPage({
           </select>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 bg-teal-500 hover:bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 bg-teal-500 hover:bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add
@@ -139,7 +139,7 @@ export default function BudgetPage({
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center justify-between group"
+              className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center justify-between group animate-slide-in"
             >
               <div className="flex items-center gap-3">
                 <span className="text-xs font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-full">

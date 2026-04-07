@@ -62,6 +62,23 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Focus-visible for keyboard navigation */
+button:focus-visible, a:focus-visible, select:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* Smooth list item appearance */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;

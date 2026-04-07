@@ -115,7 +115,7 @@ export default function ItineraryPage({
                     {dayActivities.map((activity) => (
                       <div
                         key={activity.id}
-                        className="bg-white rounded-lg border border-slate-200 p-4 flex items-start justify-between group"
+                        className="bg-white rounded-lg border border-slate-200 p-4 flex items-start justify-between group animate-slide-in"
                       >
                         <div>
                           <div className="flex items-center gap-2">

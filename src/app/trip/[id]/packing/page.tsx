@@ -59,19 +59,19 @@ export default function PackingPage({
 
       <form onSubmit={handleAdd} className="bg-white rounded-xl border border-slate-200 p-5 mb-8">
         <h2 className="font-semibold text-slate-700 mb-4">Add Item</h2>
-        <div className="flex gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Item name"
-            className="input-field flex-1"
+            className="input-field"
             required
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as PackingCategory)}
-            className="input-field w-40"
+            className="input-field sm:w-40"
           >
             {PACKING_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>{CATEGORY_LABELS[cat]}</option>
@@ -79,7 +79,7 @@ export default function PackingPage({
           </select>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 bg-teal-500 hover:bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 bg-teal-500 hover:bg-teal-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add
@@ -105,7 +105,7 @@ export default function PackingPage({
                   {categoryItems.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center justify-between group"
+                      className="bg-white rounded-lg border border-slate-200 px-4 py-3 flex items-center justify-between group animate-slide-in"
                     >
                       <button
                         onClick={() => togglePackingItem(item.id)}
